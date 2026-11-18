@@ -15,3 +15,7 @@ scratch/
 .tmp/
 .firebase/
 
+# Local API notes and database rules
+API-FPLAYPLUS.txt
+database.rules.json
+
