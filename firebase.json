@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "site": "fplay",
+    "site": "fplayplus",
     "public": ".",
     "ignore": [
       "firebase.json",
@@ -11,7 +11,7 @@
       "README.md",
       "LICENSE",
       "DESIGN.md",
-      "GEMINI.md"
+      "database.rules.json"
     ],
     "headers": [
       {
@@ -20,6 +20,15 @@
           {
             "key": "X-Content-Type-Options",
             "value": "nosniff"
+          }
+        ]
+      },
+      {
+        "source": "/",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
           }
         ]
       },
@@ -57,5 +66,8 @@
         "destination": "/index.html"
       }
     ]
+  },
+  "database": {
+    "rules": "database.rules.json"
   }
 }
