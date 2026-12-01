@@ -1,587 +1,1085 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>F-Play | Streaming Film & Anime Lengkap Tanpa Iklan Pop-up</title>
-  <meta name="description" content="Nonton streaming ribuan film bioskop terbaru, film lawas legendaris, dan anime resolusi HD gratis dengan multi-server tercepat dan tampilan teater sinematik.">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="style.css?v=2.6.0">
-  <link rel="preconnect" href="https://image.tmdb.org">
-  <link rel="dns-prefetch" href="https://image.tmdb.org">
-  <link rel="preconnect" href="https://api.themoviedb.org">
-  <link rel="dns-prefetch" href="https://api.themoviedb.org">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>F-Play+ | Streaming Film &amp; Anime, Satu Akun Satu Koleksi</title>
+    <meta
+      name="description"
+      content="F-Play+ mengumpulkan film bioskop terbaru, klasik legendaris, dan anime pilihan dalam satu katalog cepat. Simpan favorit, lanjutkan tontonan, dan acak film saat bingung mau nonton apa." />
+    <meta name="theme-color" content="#0b0b0f" />
 
-  <!-- Top Navigation Bar -->
-  <header class="navbar" id="main-navbar">
-    <div class="nav-container">
-      <div class="nav-left">
-        <a href="#home" class="brand-logo" id="logo-link" title="Beranda F-Play">
-          <img src="assets/logo.svg" alt="F-Play Logo" class="brand-logo-img">
-        </a>
-        <nav class="nav-menu" aria-label="Navigasi Utama">
-          <button class="nav-item active" data-category="all" id="nav-all">Semua Film</button>
-          <button class="nav-item" data-category="now_playing" id="nav-now-playing">Terbaru & Tayang</button>
-          <button class="nav-item" data-category="classics" id="nav-classics">Film Lawas / Klasik</button>
-          <button class="nav-item" data-category="trending" id="nav-trending">Trending</button>
-          <button class="nav-item" data-category="anime" id="nav-anime">Anime</button>
-        </nav>
-      </div>
+    <!-- Kartu pratinjau tautan (WhatsApp, Telegram, X, Facebook) -->
+    <link rel="canonical" href="https://fplayplus.web.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="F-Play+" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:url" content="https://fplayplus.web.app/" />
+    <meta
+      property="og:title"
+      content="F-Play+ | Streaming Film &amp; Anime, Satu Akun Satu Koleksi" />
+    <meta
+      property="og:description"
+      content="Katalog film bioskop terbaru, klasik legendaris, dan anime pilihan dengan 13 server putar. Simpan favorit, lanjutkan tontonan, dan tulis ulasan di satu akun." />
+    <meta property="og:image" content="https://fplayplus.web.app/assets/og-cover.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="F-Play+ - ribuan film dan anime, satu daftar tontonan" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="F-Play+ | Streaming Film &amp; Anime, Satu Akun Satu Koleksi" />
+    <meta
+      name="twitter:description"
+      content="Katalog film bioskop terbaru, klasik legendaris, dan anime pilihan dengan 13 server putar." />
+    <meta name="twitter:image" content="https://fplayplus.web.app/assets/og-cover.png" />
 
-      <div class="nav-right">
-        <!-- Live Search Bar with TMDB Instant Sync -->
-        <div class="search-box">
-          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input type="text" id="search-input" placeholder="Cari film apa saja (terbaru atau lama)..." aria-label="Cari Film">
-          <button class="search-clear-btn" id="search-clear" aria-label="Hapus Pencarian" title="Hapus Pencarian">&times;</button>
-        </div>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="apple-touch-icon" href="assets/og-cover.png" />
+    <link rel="stylesheet" href="style.css?v=3.6.0" />
+    <link rel="preconnect" href="https://image.tmdb.org" />
+    <link rel="dns-prefetch" href="https://image.tmdb.org" />
+    <link rel="preconnect" href="https://api.themoviedb.org" />
+    <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Lompat ke katalog</a>
 
-        <!-- Activity Center Nav Capsule -->
-        <div class="activity-nav-capsule" role="toolbar" aria-label="Pusat Aktivitas Pengguna">
-          <!-- CineStreak Button -->
-          <button class="activity-nav-btn btn-streak" id="btn-open-streak" title="CineStreak: Lihat Aktivitas Nonton Harian">
-            <span class="streak-flame" aria-hidden="true">🔥</span>
-            <span class="streak-count" id="nav-streak-count">0</span>
-            <span class="btn-text">Hari</span>
-          </button>
-
-          <span class="capsule-divider" aria-hidden="true"></span>
-
-          <!-- Watch History Button -->
-          <button class="activity-nav-btn btn-history" id="btn-open-history" title="Riwayat: Film yang Baru Ditonton">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <circle cx="12" cy="12" r="10"></circle>
-              <polyline points="12 6 12 12 16 14"></polyline>
+    <!-- ================= AUTH GATE ================= -->
+    <section class="auth" id="auth-screen" aria-labelledby="auth-title">
+      <div class="auth-visual" aria-hidden="true">
+        <img
+          src="https://image.tmdb.org/t/p/w780/eZ239CUp1d6OryZEBPnO2n87gMG.jpg"
+          alt=""
+          width="780"
+          height="439"
+          fetchpriority="high" />
+        <div class="auth-visual-scrim"></div>
+        <div class="auth-visual-copy">
+          <span class="brand brand-ondark">
+            <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+              <rect width="36" height="36" rx="9" fill="#ff4433" />
+              <path
+                d="M12 10h13.2v4.6h-8.4v3.6h7.4v4.4h-7.4V27H12z"
+                fill="#0b0b0f" />
             </svg>
-            <span class="btn-text">Riwayat</span>
-            <span class="history-badge" id="history-count">0</span>
-          </button>
+            <span class="brand-word">F-Play<span class="brand-plus">+</span></span>
+          </span>
+          <p class="auth-visual-line">
+            Ribuan film, satu daftar tontonan yang selalu ikut kamu.
+          </p>
+          <p class="auth-visual-meta">
+            Katalog tersinkron TMDB &middot; 13 server embed dan trailer resmi
+            &middot; tanpa iklan pop-up
+          </p>
+        </div>
+      </div>
 
-          <span class="capsule-divider" aria-hidden="true"></span>
+      <div class="auth-panel">
+        <div class="auth-card">
+          <h1 class="auth-title" id="auth-title">Masuk untuk mulai nonton</h1>
+          <p class="auth-sub" id="auth-sub">
+            Akun dipakai untuk menyimpan favorit, riwayat, dan streak harianmu.
+          </p>
 
-          <!-- Watchlist Button -->
-          <button class="activity-nav-btn btn-watchlist" id="btn-open-watchlist" title="Favorit: Daftar Film Tersimpan">
-            <svg class="heart-icon" viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true">
-              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          <button type="button" class="btn btn-google btn-block" id="btn-google">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <path
+                fill="#ea4335"
+                d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+              <path
+                fill="#4285f4"
+                d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
+              <path
+                fill="#fbbc05"
+                d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
+              <path
+                fill="#34a853"
+                d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
             </svg>
-            <span class="btn-text">Favorit</span>
-            <span class="watchlist-badge" id="watchlist-count">0</span>
+            <span>Lanjutkan dengan Google</span>
           </button>
-        </div>
-      </div>
-    </div>
-  </header>
 
-  <!-- Main Content Wrapper -->
-  <main id="main-content">
+          <div class="auth-divider"><span>atau pakai email</span></div>
 
-    <!-- VIEW 1: HOME & CATALOG BROWSING VIEW -->
-    <div id="home-view">
-      
-      <!-- Hero Billboard Spotlight -->
-      <section class="hero-billboard" id="hero-section">
-        <div class="hero-backdrop" id="hero-bg"></div>
-        <div class="hero-overlay"></div>
-        <div class="hero-container">
-          <div class="hero-content">
-            <div class="hero-badges">
-              <span class="badge-featured" id="hero-badge">SOROTAN F-PLAY</span>
-              <span class="badge-quality">4K ULTRA HD</span>
-              <span class="badge-rating" id="hero-rating">⭐ 8.9 / 10</span>
+          <div class="auth-tabs" role="tablist" aria-label="Pilih mode akun">
+            <button
+              class="auth-tab is-active"
+              id="tab-login"
+              role="tab"
+              aria-selected="true"
+              data-mode="login">
+              Masuk
+            </button>
+            <button
+              class="auth-tab"
+              id="tab-signup"
+              role="tab"
+              aria-selected="false"
+              data-mode="signup">
+              Buat akun
+            </button>
+          </div>
+
+          <form class="auth-form" id="auth-form" novalidate>
+            <div class="field" id="field-name" hidden>
+              <label for="input-name">Nama tampilan</label>
+              <input
+                type="text"
+                id="input-name"
+                name="name"
+                autocomplete="name"
+                maxlength="40"
+                placeholder="Nama yang tampil di akun" />
             </div>
-            <h1 class="hero-title" id="hero-title">Memuat Sorotan Utama...</h1>
-            <div class="hero-meta">
-              <span id="hero-year">2026</span>
-              <span class="meta-dot">•</span>
-              <span id="hero-duration">Lengkap</span>
-              <span class="meta-dot">•</span>
-              <span id="hero-genre">Sinema Populer</span>
+
+            <div class="field">
+              <label for="input-email">Email</label>
+              <input
+                type="email"
+                id="input-email"
+                name="email"
+                autocomplete="email"
+                inputmode="email"
+                required
+                placeholder="nama@email.com" />
             </div>
-            <p class="hero-synopsis" id="hero-synopsis">
-              Pilihan tontonan bioskop terfavorit minggu ini di F-Play. Tonton langsung dengan kualitas visual maksimal dan server tercepat.
-            </p>
-            <div class="hero-actions">
-              <button class="btn btn-primary" id="btn-hero-play">
-                <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true">
-                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                </svg>
-                <span>Nonton Sekarang</span>
+
+            <div class="field">
+              <label for="input-password">Kata sandi</label>
+              <input
+                type="password"
+                id="input-password"
+                name="password"
+                autocomplete="current-password"
+                required
+                minlength="6"
+                placeholder="Minimal 6 karakter" />
+              <button
+                type="button"
+                class="field-reveal"
+                id="btn-reveal-password"
+                aria-label="Tampilkan kata sandi">
+                Lihat
               </button>
-              <button class="btn btn-secondary" id="btn-hero-trailer">
-                <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true">
-                  <path d="M10 8.64L15.27 12 10 15.36V8.64M8 5v14l11-7L8 5z"/>
-                </svg>
-                <span>Lihat Trailer</span>
+            </div>
+
+            <div class="field" id="field-confirm" hidden>
+              <label for="input-confirm">Ulangi kata sandi</label>
+              <input
+                type="password"
+                id="input-confirm"
+                autocomplete="new-password"
+                placeholder="Ketik ulang kata sandi" />
+            </div>
+
+            <label class="check-row" id="row-terms" hidden>
+              <input type="checkbox" id="input-terms" />
+              <span>
+                Saya setuju data akun dipakai untuk menyimpan koleksi dan
+                riwayat tontonan. <button type="button" class="link-btn" id="btn-policy">Baca catatan privasi</button>
+              </span>
+            </label>
+
+            <p class="form-msg" id="auth-msg" role="alert" hidden></p>
+
+            <button type="submit" class="btn btn-accent btn-block" id="btn-submit">
+              <span id="submit-label">Masuk</span>
+            </button>
+
+            <div class="auth-links">
+              <button type="button" class="link-btn" id="btn-forgot">
+                Lupa kata sandi?
               </button>
-              <button class="btn btn-glass" id="btn-hero-bookmark" title="Simpan ke Daftar Tontonan">
-                <svg class="heart-icon" viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true">
-                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                </svg>
-                <span id="hero-bookmark-text">Simpan Favorit</span>
-              </button>
+              <span class="auth-status" id="auth-status">Menyiapkan sesi...</span>
             </div>
-          </div>
-        </div>
-      </section>
+          </form>
 
-      <!-- Genre & Filter Chips -->
-      <div class="filter-bar-wrapper">
-        <div class="filter-scroll-container" id="filter-chips">
-          <button class="filter-chip active" data-genre="all">Semua Koleksi</button>
-          <button class="filter-chip" data-genre="28">Action</button>
-          <button class="filter-chip" data-genre="878">Sci-Fi</button>
-          <button class="filter-chip" data-genre="16">Anime / Animasi</button>
-          <button class="filter-chip" data-genre="18">Drama</button>
-          <button class="filter-chip" data-genre="12">Petualangan</button>
-          <button class="filter-chip" data-genre="27">Horor</button>
-          <button class="filter-chip" data-genre="35">Komedi</button>
-          <button class="filter-chip" data-genre="80">Kriminal</button>
-          <button class="filter-chip" data-genre="classics">Mahakarya Klasik</button>
+          <p class="auth-foot">
+            Email hanya dipakai untuk login dan pemulihan kata sandi. Favorit,
+            riwayat, streak, dan ulasan tersimpan di Firebase Realtime Database
+            akunmu, bukan hanya di perangkat ini.
+          </p>
         </div>
       </div>
+    </section>
 
-      <!-- Active Filter or Search Notice -->
-      <div class="search-status-bar" id="search-status" style="display: none;">
-        <p id="search-status-text">Menampilkan hasil pencarian</p>
-        <button class="btn-text-action" id="btn-reset-filter">Reset Pencarian</button>
-      </div>
-
-      <!-- Movie Catalog Section -->
-      <div class="catalog-sections" id="catalog-sections">
-        
-        <!-- Section 1: Rilis Terbaru & Box Office Realtime -->
-        <section class="movie-section" id="section-latest">
-          <div class="section-header">
-            <div class="section-title-wrapper">
-              <span class="section-indicator"></span>
-              <h2 class="section-title">Film Bioskop Rilis Terbaru</h2>
-            </div>
-            <span class="section-subtitle">Pembaruan otomatis real-time dari rilis bioskop global</span>
-          </div>
-          <div class="movie-grid" id="grid-latest"></div>
-        </section>
-
-        <!-- Section 2: Film Lawas & Karya Legendaris Sepanjang Masa -->
-        <section class="movie-section" id="section-classics">
-          <div class="section-header">
-            <div class="section-title-wrapper">
-              <span class="section-indicator indicator-gold"></span>
-              <h2 class="section-title">Film Lawas & Legendaris Sepanjang Masa</h2>
-            </div>
-            <span class="section-subtitle">Mahakarya klasik era 1970 hingga 2010 dengan rating tertinggi</span>
-          </div>
-          <div class="movie-grid" id="grid-classics"></div>
-        </section>
-
-        <!-- Section 3: Trending Minggu Ini -->
-        <section class="movie-section" id="section-trending">
-          <div class="section-header">
-            <div class="section-title-wrapper">
-              <span class="section-indicator"></span>
-              <h2 class="section-title">Trending Minggu Ini</h2>
-            </div>
-            <span class="section-subtitle">Paling sering ditonton oleh komunitas F-Play</span>
-          </div>
-          <div class="movie-grid" id="grid-trending"></div>
-        </section>
-
-        <!-- Section 4: Anime & Animasi Populer -->
-        <section class="movie-section" id="section-anime">
-          <div class="section-header">
-            <div class="section-title-wrapper">
-              <span class="section-indicator"></span>
-              <h2 class="section-title">Anime & Animasi Terbaik</h2>
-            </div>
-            <span class="section-subtitle">Dari Studio Ghibli, Makoto Shinkai, hingga anime shonen hits</span>
-          </div>
-          <div class="movie-grid" id="grid-anime"></div>
-        </section>
-
-        <!-- Live Search Results Grid (Visible when searching) -->
-        <section class="movie-section" id="section-search-results" style="display: none;">
-          <div class="section-header">
-            <div class="section-title-wrapper">
-              <span class="section-indicator"></span>
-              <h2 class="section-title">Hasil Pencarian Film (Database Global)</h2>
-            </div>
-          </div>
-          <div class="movie-grid" id="grid-search-results"></div>
-          <div class="empty-state" id="search-empty" style="display: none;">
-            <div class="empty-icon">🎬</div>
-            <h3>Film Tidak Ditemukan</h3>
-            <p>Ketik judul film dengan benar, atau coba kata kunci bahasa Inggris untuk film internasional.</p>
-          </div>
-        </section>
-
-      </div>
-
-    </div>
-
-    <!-- VIEW 2: DEDICATED CINEMA THEATER STAGE (ENAK DILIHAT DI PC & HP) -->
-    <div id="theater-view" style="display: none;">
-      
-      <!-- Theater Top Bar Navigation -->
-      <div class="theater-nav-bar">
-        <button class="btn-theater-back" id="btn-theater-back" title="Kembali ke Katalog (ESC)">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-            <polyline points="15 18 9 12 15 6"></polyline>
-          </svg>
-          <span>Kembali ke Katalog</span>
-        </button>
-
-        <div class="theater-title-badge">
-          <h2 class="theater-movie-title-top" id="theater-movie-title-top">Judul Film</h2>
-          <span class="theater-live-tag">Mode Bioskop</span>
-        </div>
-
-        <div class="theater-top-actions">
-          <button class="btn-share-link" id="btn-theater-share" title="Salin Link Tonton">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+    <!-- ================= APP ================= -->
+    <div id="app" class="app" hidden>
+      <header class="topbar">
+        <div class="topbar-inner">
+          <a class="brand" href="#home" id="brand-home" aria-label="F-Play+ beranda">
+            <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+              <rect width="36" height="36" rx="9" fill="#ff4433" />
+              <path
+                d="M12 10h13.2v4.6h-8.4v3.6h7.4v4.4h-7.4V27H12z"
+                fill="#0b0b0f" />
             </svg>
-            <span class="btn-share-text">Bagi Link</span>
-          </button>
-        </div>
-      </div>
+            <span class="brand-word">F-Play<span class="brand-plus">+</span></span>
+          </a>
 
-      <!-- Cinema Screen Stage -->
-      <div class="theater-stage-wrapper">
-        <div class="theater-stage">
-          <!-- Loading State Skeleton -->
-          <div class="theater-loader" id="theater-loader">
-            <div class="spinner-ring"></div>
-            <p class="loading-status-text">Menghubungkan ke jalur video streaming...</p>
-            <span class="loading-subtext">Menyiapkan pemutar video berkualitas tinggi. Silakan tunggu beberapa detik.</span>
-          </div>
-
-          <!-- Video Stream Frame (100% Widescreen, No Sandboxing Error, Audio Allowed) -->
-          <iframe 
-            id="video-stream-iframe" 
-            src="" 
-            title="Pemutar Video F-Play" 
-            frameborder="0" 
-            allow="accelerometer; autoplay *; clipboard-write; encrypted-media *; gyroscope; picture-in-picture *; fullscreen *" 
-            allowfullscreen>
-          </iframe>
-        </div>
-      </div>
-
-      <!-- Audio Tip Helper Pill (Solusi Auto-Mute Browser) -->
-      <div class="theater-audio-tip-container">
-        <div class="theater-audio-tip">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
-          </svg>
-          <span>Tips Suara: Klik tombol Putar di tengah video untuk audio penuh. Jika video mulai dalam mode bisu (mute), cukup klik ikon speaker di pojok video untuk menyalakan suara.</span>
-        </div>
-      </div>
-
-      <!-- Server Switcher Bar (Sleek Clean Pills, No Ugly Scrollbars) -->
-      <div class="theater-server-container">
-        <div class="theater-server-bar">
-          <span class="server-bar-label">Pilih Server:</span>
-          <div class="server-pills-list" id="theater-server-list">
-            <button class="pill-server active" data-server="server1" id="srv-1">
-              <span class="srv-dot"></span>
-              Server 1 (VidLink - Cepat & Bersih)
-            </button>
-            <button class="pill-server" data-server="server2" id="srv-2">
-              <span class="srv-dot"></span>
-              Server 2 (VidSrc CC v2)
-            </button>
-            <button class="pill-server" data-server="server3" id="srv-3">
-              <span class="srv-dot"></span>
-              Server 3 (Embed.su)
-            </button>
-            <button class="pill-server" data-server="server4" id="srv-4">
-              <span class="srv-dot"></span>
-              Server 4 (VidSrc TO)
-            </button>
-            <button class="pill-server" data-server="server5" id="srv-5">
-              <span class="srv-dot"></span>
-              Server 5 (VidSrc XYZ)
-            </button>
-            <button class="pill-server" data-server="server6" id="srv-6">
-              <span class="srv-dot"></span>
-              Server 6 (MultiEmbed Backup)
-            </button>
-            <button class="pill-server" data-server="trailer" id="srv-trailer">
-              <span class="srv-dot"></span>
-              Trailer Resmi HD
+          <div class="search" role="search">
+            <svg
+              class="search-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true">
+              <circle cx="11" cy="11" r="7.5"></circle>
+              <line x1="21" y1="21" x2="16.5" y2="16.5"></line>
+            </svg>
+            <input
+              type="search"
+              id="search-input"
+              placeholder="Cari judul film atau anime"
+              aria-label="Cari film"
+              autocomplete="off" />
+            <button
+              class="search-clear"
+              id="search-clear"
+              aria-label="Hapus pencarian"
+              hidden>
+              &times;
             </button>
           </div>
-        </div>
-      </div>
 
-      <!-- Movie Details Under Player -->
-      <div class="theater-details-container">
-        <div class="theater-info-main">
-          
-          <div class="theater-title-row">
-            <div>
-              <h1 class="theater-movie-title" id="theater-movie-title">Judul Film</h1>
-              <div class="theater-metadata-badges">
-                <span class="badge-rating" id="theater-rating">⭐ 8.9 / 10</span>
-                <span class="badge-year" id="theater-year">2024</span>
-                <span class="badge-quality" id="theater-quality">4K ULTRA HD</span>
-                <span class="badge-duration" id="theater-duration">2j 8m</span>
-              </div>
-            </div>
-
-            <!-- Action Buttons: Favorite & Fullscreen -->
-            <div class="theater-action-group">
-              <button class="btn btn-secondary btn-sm" id="btn-theater-bookmark">
-                <svg class="heart-icon" viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
-                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                </svg>
-                <span id="theater-bookmark-label">Simpan Favorit</span>
-              </button>
-
-              <button class="btn btn-glass btn-sm" id="btn-theater-fullscreen" title="Layar Penuh">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
-                </svg>
-                <span>Layar Penuh</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Genres Tags -->
-          <div class="theater-genres-list" id="theater-genres"></div>
-
-          <!-- Synopsis -->
-          <div class="theater-synopsis-box">
-            <h3 class="theater-synopsis-label">Sinopsis</h3>
-            <p class="theater-synopsis-text" id="theater-synopsis">Sinopsis lengkap film...</p>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- YouTube-Style Interactive Community Comments Section -->
-      <section class="theater-comments-section" id="theater-comments-section">
-        <div class="comments-header">
-          <div class="comments-header-left">
-            <h3 class="comments-title">
-              <span id="comments-count">0</span> Komentar Komunitas
-            </h3>
-            <div class="comments-sort-group" role="group" aria-label="Urutkan Komentar">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <line x1="3" y1="6" x2="21" y2="6"></line>
-                <line x1="3" y1="12" x2="15" y2="12"></line>
-                <line x1="3" y1="18" x2="9" y2="18"></line>
+          <div class="topbar-actions">
+            <button
+              class="btn btn-accent btn-random-top"
+              id="btn-random"
+              title="Putar film acak (tekan R)">
+              <svg
+                viewBox="0 0 24 24"
+                width="17"
+                height="17"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                aria-hidden="true">
+                <path d="M4 5h3.2l9.6 14H20"></path>
+                <path d="M4 19h3.2l3-4.4"></path>
+                <path d="M14.6 8.4 16.8 5H20"></path>
+                <polyline points="17.6 2.6 20 5 17.6 7.4"></polyline>
+                <polyline points="17.6 16.6 20 19 17.6 21.4"></polyline>
               </svg>
-              <button class="btn-comment-sort active" id="btn-sort-top" data-sort="top">Terpopuler</button>
-              <button class="btn-comment-sort" id="btn-sort-new" data-sort="new">Terbaru</button>
-            </div>
-          </div>
-        </div>
+              <span>Acak</span>
+            </button>
 
-        <!-- Add Comment Form (YouTube Style) -->
-        <div class="comment-create-box">
-          <div class="comment-user-avatar" id="comment-current-avatar">U</div>
-          <div class="comment-form-wrapper">
-            <div class="comment-author-row">
-              <input type="text" id="comment-author-name" class="comment-author-input" placeholder="Nama samaran (opsional)..." maxlength="30" aria-label="Nama Pengirim">
-            </div>
-            <textarea id="comment-input-text" class="comment-textarea" placeholder="Tambahkan komentar atau ulasan film ini..." rows="1" aria-label="Tulis Komentar"></textarea>
-            <div class="comment-form-actions" id="comment-form-actions">
-              <span class="comment-char-hint">Ulas tanpa spoiler dan hargai sesama penonton</span>
-              <div class="comment-buttons-group">
-                <button type="button" class="btn btn-glass btn-sm" id="btn-comment-cancel">Batal</button>
-                <button type="button" class="btn btn-primary btn-sm" id="btn-comment-submit" disabled>Beri Komentar</button>
+            <button
+              class="btn btn-quiet icon-btn"
+              id="btn-collection"
+              title="Koleksi saya"
+              aria-label="Buka koleksi saya">
+              <svg
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true">
+                <path d="M6 4h12a1 1 0 0 1 1 1v15l-7-4-7 4V5a1 1 0 0 1 1-1z"></path>
+              </svg>
+              <span class="count-badge" id="badge-count">0</span>
+            </button>
+
+            <div class="user-wrap">
+              <button
+                class="avatar-btn"
+                id="btn-user"
+                aria-haspopup="menu"
+                aria-expanded="false"
+                aria-label="Menu akun">
+                <img id="user-photo" src="" alt="" width="36" height="36" hidden />
+                <span id="user-initial">F</span>
+              </button>
+              <div class="user-menu" id="user-menu" role="menu" hidden>
+                <div class="user-meta">
+                  <strong id="user-name">Penonton</strong>
+                  <small id="user-email">-</small>
+                </div>
+                <button type="button" role="menuitem" data-menu="collection">
+                  Koleksi &amp; riwayat
+                </button>
+                <button type="button" role="menuitem" data-menu="random">
+                  Putar film acak
+                </button>
+                <button type="button" role="menuitem" data-menu="profile">
+                  Profil &amp; pengaturan
+                </button>
+                <button type="button" role="menuitem" data-menu="link-google" id="btn-link-google" hidden>
+                  Hubungkan akun Google
+                </button>
+                <button type="button" role="menuitem" data-menu="policy">
+                  Catatan privasi
+                </button>
+                <button
+                  type="button"
+                  role="menuitem"
+                  class="menu-danger"
+                  id="btn-signout">
+                  Keluar dari akun
+                </button>
               </div>
             </div>
           </div>
         </div>
+      </header>
 
-        <!-- Comments Stream List -->
-        <div class="comments-list" id="comments-list"></div>
-      </section>
-
-      <!-- Recommended / Up Next Row -->
-      <section class="theater-recommendations">
-        <div class="section-header">
-          <div class="section-title-wrapper">
-            <span class="section-indicator"></span>
-            <h2 class="section-title">Rekomendasi Film Serupa & Populer</h2>
-          </div>
-          <span class="section-subtitle">Lanjut nonton film seru lainnya</span>
-        </div>
-        <div class="movie-grid" id="grid-theater-recommended"></div>
-      </section>
-
-    </div>
-
-  </main>
-
-  <!-- Activity Drawer (Favorit & Riwayat Tontonan) -->
-  <div class="watchlist-drawer" id="watchlist-drawer" role="dialog" aria-modal="true" aria-labelledby="activity-drawer-title" style="display: none;">
-    <div class="drawer-backdrop" id="watchlist-backdrop-btn"></div>
-    <div class="drawer-content">
-      <div class="drawer-header">
-        <div class="drawer-tabs" role="tablist">
-          <button class="drawer-tab" id="tab-btn-streak" role="tab" aria-selected="false" data-tab="streak">
-            <span class="streak-flame" aria-hidden="true">🔥</span>
-            <span>Streak (<span id="drawer-streak-count">0</span>)</span>
-          </button>
-          <button class="drawer-tab active" id="tab-btn-history" role="tab" aria-selected="true" data-tab="history">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="10"></circle>
-              <polyline points="12 6 12 12 16 14"></polyline>
-            </svg>
-            <span>Riwayat (<span id="drawer-hist-count">0</span>)</span>
-          </button>
-          <button class="drawer-tab" id="tab-btn-watchlist" role="tab" aria-selected="false" data-tab="watchlist">
-            <svg class="heart-icon icon-red" viewBox="0 0 24 24" fill="currentColor" width="15" height="15">
-              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-            </svg>
-            <span>Favorit (<span id="drawer-fav-count">0</span>)</span>
-          </button>
-        </div>
-        <button class="drawer-close-btn" id="btn-close-watchlist" aria-label="Tutup Panel">&times;</button>
-      </div>
-
-      <!-- Tab Pane 1: CineStreak -->
-      <div class="drawer-body tab-pane" id="pane-streak" style="display: none;">
-        <!-- Hero Flame Card -->
-        <div class="streak-hero-card">
-          <div class="streak-flame-large">🔥</div>
-          <div class="streak-hero-count" id="drawer-streak-big-count">0</div>
-          <h3 class="streak-hero-title">Hari Berturut-turut!</h3>
-          <p class="streak-hero-tagline" id="drawer-streak-tagline">Tonton minimal 1 film setiap hari untuk mempertahankan apimu.</p>
-          <div class="streak-mini-stats">
-            <div class="mini-stat-box">
-              <span class="mini-stat-label">REKOR TERBAIK</span>
-              <span class="mini-stat-val" id="drawer-streak-longest">0 Hari</span>
+      <main id="main">
+        <!-- HOME -->
+        <div id="home-view">
+          <section class="hero" id="hero">
+            <img
+              class="hero-image"
+              id="hero-image"
+              alt=""
+              width="1280"
+              height="720"
+              fetchpriority="high" />
+            <div class="hero-scrim"></div>
+            <div class="hero-inner">
+              <p class="hero-kicker" id="hero-kicker">Sorotan hari ini</p>
+              <h1 class="hero-title" id="hero-title">Menyiapkan sorotan...</h1>
+              <div class="hero-meta" id="hero-meta"></div>
+              <p class="hero-synopsis" id="hero-synopsis"></p>
+              <div class="hero-actions">
+                <button class="btn btn-accent" id="btn-hero-play">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="17"
+                    height="17"
+                    fill="currentColor"
+                    aria-hidden="true">
+                    <path d="M8 5v14l11-7z"></path>
+                  </svg>
+                  <span>Nonton sekarang</span>
+                </button>
+                <button class="btn btn-outline" id="btn-hero-random">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="17"
+                    height="17"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"></circle>
+                    <circle cx="15.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"></circle>
+                    <circle cx="15.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"></circle>
+                    <circle cx="8.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"></circle>
+                  </svg>
+                  <span>Kejutan acak</span>
+                </button>
+                <button class="btn btn-quiet" id="btn-hero-save">
+                  <svg
+                    class="ico-heart"
+                    viewBox="0 0 24 24"
+                    width="17"
+                    height="17"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true">
+                    <path
+                      d="M12 20.2 4.9 13a4.6 4.6 0 0 1 6.5-6.5l.6.6.6-.6A4.6 4.6 0 0 1 19.1 13z"></path>
+                  </svg>
+                  <span id="hero-save-label">Simpan</span>
+                </button>
+              </div>
             </div>
-            <div class="mini-stat-box">
-              <span class="mini-stat-label">TOTAL NONTON</span>
-              <span class="mini-stat-val" id="drawer-streak-total">0 Film</span>
+          </section>
+
+          <div class="chips-bar">
+            <div class="chips" id="chips" role="group" aria-label="Filter katalog">
+              <button class="chip is-active" data-filter="all" data-kind="collection">
+                Semua
+              </button>
+              <button class="chip" data-filter="now_playing" data-kind="collection">
+                Sedang tayang
+              </button>
+              <button class="chip" data-filter="trending" data-kind="collection">
+                Trending
+              </button>
+              <button class="chip" data-filter="classics" data-kind="collection">
+                Klasik
+              </button>
+              <button class="chip" data-filter="anime" data-kind="collection">
+                Anime
+              </button>
+              <button class="chip" data-filter="28" data-kind="genre">Action</button>
+              <button class="chip" data-filter="878" data-kind="genre">Sci-Fi</button>
+              <button class="chip" data-filter="27" data-kind="genre">Horor</button>
+              <button class="chip" data-filter="35" data-kind="genre">Komedi</button>
+              <button class="chip" data-filter="18" data-kind="genre">Drama</button>
+              <button class="chip" data-filter="12" data-kind="genre">Petualangan</button>
+              <button class="chip" data-filter="80" data-kind="genre">Kriminal</button>
             </div>
           </div>
+
+          <div class="status-bar" id="status-bar" hidden>
+            <p id="status-text"></p>
+            <button class="link-btn" id="btn-reset-filter">Tampilkan semua</button>
+          </div>
+
+          <div class="catalog" id="catalog">
+            <section class="section" id="section-continue" hidden>
+              <div class="section-head">
+                <h2>Lanjutkan tontonan</h2>
+                <button class="link-btn" id="btn-open-history">Lihat riwayat</button>
+              </div>
+              <div class="grid" id="grid-continue"></div>
+            </section>
+
+            <section class="section" id="section-latest">
+              <div class="section-head">
+                <h2>Sedang tayang di bioskop</h2>
+                <p class="section-note">Diperbarui dari rilis global</p>
+              </div>
+              <div class="grid" id="grid-latest"></div>
+            </section>
+
+            <section class="section" id="section-trending">
+              <div class="section-head">
+                <h2>Trending minggu ini</h2>
+                <p class="section-note">Paling banyak dicari penonton</p>
+              </div>
+              <div class="grid" id="grid-trending"></div>
+            </section>
+
+            <section class="section" id="section-classics">
+              <div class="section-head">
+                <h2>Klasik sepanjang masa</h2>
+                <p class="section-note">Rating tertinggi 1970 sampai 2010</p>
+              </div>
+              <div class="grid" id="grid-classics"></div>
+            </section>
+
+            <section class="section" id="section-anime">
+              <div class="section-head">
+                <h2>Anime &amp; animasi</h2>
+                <p class="section-note">Studio Ghibli sampai shonen terbaru</p>
+              </div>
+              <div class="grid" id="grid-anime"></div>
+            </section>
+
+            <section class="section" id="section-results" hidden>
+              <div class="section-head">
+                <h2 id="results-title">Hasil pencarian</h2>
+                <p class="section-note" id="results-note"></p>
+              </div>
+              <div class="grid" id="grid-results"></div>
+              <div class="empty" id="results-empty" hidden>
+                <h3>Tidak ada judul yang cocok</h3>
+                <p>
+                  Coba kata kunci yang lebih pendek, atau pakai judul asli
+                  berbahasa Inggris untuk film internasional.
+                </p>
+                <button class="btn btn-outline" id="btn-empty-random">
+                  Putar film acak saja
+                </button>
+              </div>
+            </section>
+          </div>
         </div>
 
-        <!-- Weekly 7-Day Matrix -->
-        <div class="streak-week-section">
-          <h4 class="streak-subheading">Aktivitas 7 Hari Terakhir</h4>
-          <div class="streak-week-grid" id="drawer-streak-week-grid"></div>
+        <!-- THEATER -->
+        <div id="theater-view" class="theater" hidden>
+          <div class="theater-bar">
+            <button class="btn btn-quiet" id="btn-theater-back">
+              <svg
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+              <span>Katalog</span>
+            </button>
+            <span class="theater-crumb" id="theater-crumb"></span>
+            <button class="btn btn-quiet" id="btn-theater-share">
+              <svg
+                viewBox="0 0 24 24"
+                width="17"
+                height="17"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true">
+                <path d="M10 13a5 5 0 0 0 7.5.5l2.5-2.5a5 5 0 0 0-7-7L11.5 5.5"></path>
+                <path d="M14 11a5 5 0 0 0-7.5-.5L4 13a5 5 0 0 0 7 7l1.5-1.5"></path>
+              </svg>
+              <span>Bagikan</span>
+            </button>
+          </div>
+
+          <div class="player-shell">
+            <div class="player-frame" id="player-frame">
+              <div class="player-loader" id="player-loader">
+                <span class="spinner" aria-hidden="true"></span>
+                <p>Menyiapkan server video...</p>
+                <small>Jika lebih dari 15 detik tidak tampil, ganti server di bawah &mdash; coba Auto dulu.</small>
+              </div>
+              <iframe
+                id="player"
+                title="Pemutar video F-Play+"
+                src="about:blank"
+                allow="autoplay *; fullscreen *; encrypted-media *; picture-in-picture *; clipboard-write"
+                allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div class="theater-info">
+            <div class="theater-head">
+              <div>
+                <h1 id="theater-title"></h1>
+                <div class="meta-row" id="theater-meta"></div>
+              </div>
+              <div class="theater-actions">
+                <button class="btn btn-outline" id="btn-theater-save">
+                  <svg
+                    class="ico-heart"
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true">
+                    <path
+                      d="M12 20.2 4.9 13a4.6 4.6 0 0 1 6.5-6.5l.6.6.6-.6A4.6 4.6 0 0 1 19.1 13z"></path>
+                  </svg>
+                  <span id="theater-save-label">Simpan</span>
+                </button>
+                <button class="btn btn-quiet" id="btn-theater-random">
+                  Acak lagi
+                </button>
+                <button class="btn btn-quiet" id="btn-theater-fullscreen">
+                  Layar penuh
+                </button>
+              </div>
+            </div>
+
+            <div class="tag-row" id="theater-genres"></div>
+            <p class="theater-synopsis" id="theater-synopsis"></p>
+
+            <div class="servers">
+              <span class="servers-label">Server</span>
+              <div class="server-list" id="server-list">
+                <button class="server is-active" data-server="auto">Auto</button>
+                <button class="server" data-server="trailer">Trailer HD</button>
+              </div>
+            </div>
+            <p class="player-hint" id="player-hint" hidden></p>
+            <p class="servers-note">
+              Ada 14 sumber putar. Film Indonesia biasanya ada di Auto, NontonGo,
+              atau 2Embed &mdash; server pilihanmu diingat untuk film berikutnya.
+            </p>
+            <div class="server-tools">
+              <button class="btn btn-quiet btn-small" id="btn-next-server">
+                Server kosong? Coba berikutnya
+              </button>
+              <button class="btn btn-quiet btn-small" id="btn-open-server">
+                Buka di tab baru
+              </button>
+            </div>
+
+            <section class="review" aria-labelledby="review-heading">
+              <div class="review-head">
+                <h2 id="review-heading">Komentar &amp; ulasan</h2>
+                <small id="review-hint">Memuat ulasan...</small>
+              </div>
+
+              <div class="review-compose">
+                <div class="review-compose-head">
+                  <span class="review-avatar" id="review-avatar">P</span>
+                  <div class="stars" id="review-stars" role="group" aria-label="Beri nilai">
+                    <button type="button" class="star" data-star="1" aria-label="1 dari 5">★</button>
+                    <button type="button" class="star" data-star="2" aria-label="2 dari 5">★</button>
+                    <button type="button" class="star" data-star="3" aria-label="3 dari 5">★</button>
+                    <button type="button" class="star" data-star="4" aria-label="4 dari 5">★</button>
+                    <button type="button" class="star" data-star="5" aria-label="5 dari 5">★</button>
+                  </div>
+                </div>
+                <textarea
+                  id="review-text"
+                  maxlength="600"
+                  rows="3"
+                  placeholder="Tulis pendapatmu, tanpa spoiler..."></textarea>
+                <div class="review-foot">
+                  <span class="review-count" id="review-count">0 / 600</span>
+                  <button class="btn btn-accent" id="btn-review-save">
+                    Kirim ulasan
+                  </button>
+                </div>
+              </div>
+
+              <div class="review-list" id="review-list"></div>
+              <p class="review-empty" id="review-empty">
+                Belum ada komentar untuk film ini. Ulasanmu tampil untuk semua
+                penonton yang sudah masuk.
+              </p>
+            </section>
+          </div>
+
+          <section class="section recommend">
+            <div class="section-head">
+              <h2>Kalau suka film ini</h2>
+              <p class="section-note">Rekomendasi dari judul serupa</p>
+            </div>
+            <div class="grid" id="grid-recommend"></div>
+          </section>
         </div>
 
-        <!-- Cinephile Rank Badges / Tiers -->
-        <div class="streak-tiers-section">
-          <h4 class="streak-subheading">Peringkat &amp; Pencapaian Sinefil</h4>
-          <div class="streak-tiers-list" id="drawer-streak-tiers-list"></div>
+        <!-- ADMIN -->
+        <div id="admin-view" class="admin-view" hidden>
+          <section class="admin-head">
+            <h1>Panel Admin (v3)</h1>
+            <p class="admin-sub" id="admin-status">Memuat data...</p>
+            <nav class="admin-tabs" role="tablist" aria-label="Bagian admin">
+              <button class="admin-tab is-active" data-admin-tab="overview">Ringkasan</button>
+              <button class="admin-tab" data-admin-tab="users">Pengguna</button>
+              <button class="admin-tab" data-admin-tab="movies">Film</button>
+              <button class="admin-tab" data-admin-tab="reviews">Ulasan</button>
+              <button class="admin-tab" data-admin-tab="activity">Aktivitas</button>
+            </nav>
+            <div class="admin-head-actions">
+              <input class="admin-search" id="admin-search" type="search" placeholder="Cari nama atau UID..." />
+              <button class="btn btn-quiet btn-sm" id="btn-admin-refresh">Muat ulang</button>
+              <button class="btn btn-quiet btn-sm" id="btn-admin-home">Katalog</button>
+              <button class="btn btn-quiet btn-sm" id="btn-admin-export">Ekspor CSV</button>
+            </div>
+          </section>
+
+          <!-- OVERVIEW -->
+          <section class="admin-pane" id="admin-pane-overview">
+            <div class="admin-grid admin-grid-8" id="admin-grid">
+              <div class="admin-card"><small>Total pengguna</small><strong id="admin-total-users">0</strong><span class="admin-card-sub" id="admin-new-users">0 baru (7h)</span></div>
+              <div class="admin-card"><small>Aktif (7 hari)</small><strong id="admin-active-7d">0</strong><span class="admin-card-sub" id="admin-active-pct">0%</span></div>
+              <div class="admin-card"><small>Online sekarang</small><strong id="admin-online-now">0</strong><span class="admin-card-sub" id="admin-online-pct">0% dari total</span></div>
+              <div class="admin-card"><small>Diblokir</small><strong id="admin-total-banned">0</strong><span class="admin-card-sub" id="admin-banned-pct">0%</span></div>
+              <div class="admin-card"><small>Total favorit</small><strong id="admin-total-fav">0</strong><span class="admin-card-sub" id="admin-avg-fav">0 rata2</span></div>
+              <div class="admin-card"><small>Total riwayat</small><strong id="admin-total-hist">0</strong><span class="admin-card-sub" id="admin-avg-hist">0 rata2</span></div>
+              <div class="admin-card"><small>Total ulasan</small><strong id="admin-total-reviews">0</strong><span class="admin-card-sub" id="admin-avg-rating">0★ rata2</span></div>
+              <div class="admin-card"><small>Streak terpanjang</small><strong id="admin-top-streak">0</strong><span class="admin-card-sub" id="admin-avg-streak">0 rata2</span></div>
+              <div class="admin-card"><small>Total kunjungan</small><strong id="admin-total-visits">0</strong><span class="admin-card-sub" id="admin-avg-visits">0 rata2</span></div>
+            </div>
+
+            <div class="admin-charts">
+              <div class="admin-chart-card">
+                <h3>Pengguna aktif harian (14 hari)</h3>
+                <div class="bar-chart" id="chart-active"></div>
+              </div>
+              <div class="admin-chart-card">
+                <h3>Pendaftaran baru (14 hari)</h3>
+                <div class="bar-chart" id="chart-signup"></div>
+              </div>
+            </div>
+
+            <div class="admin-two-col">
+              <div class="admin-section">
+                <div class="section-head"><h2>Top film ditonton</h2><p class="section-note" id="admin-top-watched-note"></p></div>
+                <div id="admin-top-watched" class="admin-rank-list"></div>
+              </div>
+              <div class="admin-section">
+                <div class="section-head"><h2>Top film difavoritkan</h2><p class="section-note" id="admin-top-fav-note"></p></div>
+                <div id="admin-top-fav" class="admin-rank-list"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- USERS -->
+          <section class="admin-pane" id="admin-pane-users" hidden>
+            <div class="admin-toolbar">
+              <select id="admin-user-filter-status" class="admin-select">
+                <option value="all">Semua status</option>
+                <option value="online">Online sekarang</option>
+                <option value="active">Aktif</option>
+                <option value="banned">Diblokir</option>
+                <option value="inactive">Tidak aktif (30h)</option>
+                <option value="new">Baru (7h)</option>
+              </select>
+              <select id="admin-user-sort" class="admin-select">
+                <option value="hist">Riwayat terbanyak</option>
+                <option value="fav">Favorit terbanyak</option>
+                <option value="streak">Streak tertinggi</option>
+                <option value="active">Aktif terbaru</option>
+                <option value="created">Pendaftaran terbaru</option>
+                <option value="name">Nama A-Z</option>
+                <option value="visits">Kunjungan terbanyak</option>
+              </select>
+              <span class="admin-count" id="admin-user-count"></span>
+              <div class="admin-bulk">
+                <label class="admin-check-all"><input type="checkbox" id="admin-user-check-all" /> Pilih semua</label>
+                <button class="btn btn-quiet btn-sm" id="btn-bulk-ban">Blokir</button>
+                <button class="btn btn-quiet btn-sm" id="btn-bulk-unban">Buka blokir</button>
+                <button class="btn btn-quiet btn-sm" id="btn-bulk-delete">Hapus</button>
+                <button class="btn btn-quiet btn-sm" id="btn-bulk-export">Ekspor terpilih</button>
+              </div>
+            </div>
+            <div class="admin-table-wrap">
+              <table class="admin-table" id="admin-user-table">
+                <thead>
+                  <tr>
+                    <th><input type="checkbox" id="admin-user-check-head" aria-label="Pilih semua" /></th>
+                    <th>Nama</th>
+                    <th>UID</th>
+                    <th>Status</th>
+                    <th>Favorit</th>
+                    <th>Riwayat</th>
+                    <th>Streak</th>
+                    <th>Kunjungan</th>
+                    <th>Aktif terakhir</th>
+                    <th>Skor</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-user-body"></tbody>
+              </table>
+            </div>
+            <div class="admin-pagination" id="admin-user-pagination"></div>
+          </section>
+
+          <!-- MOVIES -->
+          <section class="admin-pane" id="admin-pane-movies" hidden>
+            <div class="admin-two-col">
+              <div class="admin-section">
+                <div class="section-head"><h2>Top ditonton</h2><p class="section-note" id="admin-movies-watched-note"></p></div>
+                <div id="admin-movies-watched" class="admin-rank-list"></div>
+              </div>
+              <div class="admin-section">
+                <div class="section-head"><h2>Top difavoritkan</h2><p class="section-note" id="admin-movies-fav-note"></p></div>
+                <div id="admin-movies-fav" class="admin-rank-list"></div>
+              </div>
+            </div>
+            <div class="admin-section">
+              <div class="section-head"><h2>Top diulas</h2><p class="section-note" id="admin-movies-rev-note"></p></div>
+              <div id="admin-movies-rev" class="admin-rank-list"></div>
+            </div>
+            <div class="admin-section">
+              <div class="section-head"><h2>Semua film yang disentuh pengguna</h2><p class="section-note" id="admin-movies-all-note"></p></div>
+              <div class="admin-table-wrap">
+                <table class="admin-table" id="admin-movie-table">
+                  <thead><tr><th>Judul</th><th>Ditonton</th><th>Difavoritkan</th><th>Diulas</th><th>Rating rata2</th></tr></thead>
+                  <tbody id="admin-movie-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- REVIEWS -->
+          <section class="admin-pane" id="admin-pane-reviews" hidden>
+            <div class="admin-toolbar">
+              <input class="admin-search" id="admin-review-search" type="search" placeholder="Cari ulasan..." />
+              <select id="admin-review-filter-rating" class="admin-select">
+                <option value="all">Semua rating</option>
+                <option value="5">5★</option>
+                <option value="4">4★</option>
+                <option value="3">3★</option>
+                <option value="2">2★</option>
+                <option value="1">1★</option>
+              </select>
+              <select id="admin-review-sort" class="admin-select">
+                <option value="newest">Terbaru</option>
+                <option value="oldest">Terlama</option>
+                <option value="rating-high">Rating tertinggi</option>
+                <option value="rating-low">Rating terendah</option>
+              </select>
+              <span class="admin-count" id="admin-review-count2"></span>
+              <button class="btn btn-quiet btn-sm" id="btn-bulk-delete-reviews">Hapus terpilih</button>
+            </div>
+            <div id="admin-review-list" class="admin-review-list"></div>
+            <div class="admin-pagination" id="admin-review-pagination"></div>
+          </section>
+
+          <!-- ACTIVITY -->
+          <section class="admin-pane" id="admin-pane-activity" hidden>
+            <div class="admin-section">
+              <div class="section-head"><h2>Sedang online</h2><p class="section-note" id="admin-online-note"></p></div>
+              <div id="admin-online-list" class="admin-online-list"></div>
+            </div>
+            <div class="admin-section">
+              <div class="section-head"><h2>Feed aktivitas terbaru</h2><p class="section-note" id="admin-activity-note"></p></div>
+              <div id="admin-activity-feed" class="admin-activity-feed"></div>
+            </div>
+          </section>
+
+          <section class="admin-section" id="admin-denied" hidden>
+            <h2>Akses ditolak</h2>
+            <p>Halaman ini hanya untuk pemilik situs.</p>
+          </section>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <div class="footer-inner">
+          <div>
+            <span class="brand brand-small">
+              <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+                <rect width="36" height="36" rx="9" fill="#ff4433" />
+                <path
+                  d="M12 10h13.2v4.6h-8.4v3.6h7.4v4.4h-7.4V27H12z"
+                  fill="#0b0b0f" />
+              </svg>
+              <span class="brand-word">F-Play<span class="brand-plus">+</span></span>
+            </span>
+            <p class="footer-tagline">
+              Katalog film dan anime dengan pemutar multi-server. Data judul
+              dari TMDB, video dari penyedia embed pihak ketiga.
+            </p>
+          </div>
+          <p class="footer-copy">
+            &copy; 2026 F-Play+. Akun dikelola lewat Firebase Authentication.
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    <!-- ================= ADMIN USER MODAL ================= -->
+    <div class="modal" id="admin-user-modal" hidden>
+      <div class="modal-backdrop" data-close-admin-user></div>
+      <div class="modal-panel modal-panel-wide" role="dialog" aria-modal="true" aria-labelledby="admin-user-title">
+        <div class="modal-head">
+          <h2 id="admin-user-title">Detail pengguna</h2>
+          <button class="icon-close" data-close-admin-user aria-label="Tutup">&times;</button>
+        </div>
+        <div class="modal-body profile-body">
+          <section class="profile-sec">
+            <h3 class="minor-head">Profil</h3>
+            <label class="pf-label" for="admin-edit-name">Nama tampilan</label>
+            <input class="pf-input" id="admin-edit-name" type="text" maxlength="32" />
+            <label class="pf-label" for="admin-edit-bio">Bio</label>
+            <textarea class="pf-input" id="admin-edit-bio" rows="2" maxlength="90"></textarea>
+            <div class="pf-foot">
+              <label class="pf-label" style="display:flex;align-items:center;gap:8px;margin:0">
+                <input type="checkbox" id="admin-edit-banned" />
+                <span>Blokir akun (banned)</span>
+              </label>
+              <button type="button" class="btn btn-accent" id="btn-admin-save-user">Simpan</button>
+            </div>
+          </section>
+
+          <section class="profile-sec">
+            <h3 class="minor-head">Favorit (<span id="admin-fav-count">0</span>)</h3>
+            <div class="list" id="admin-fav-list"></div>
+          </section>
+
+          <section class="profile-sec">
+            <h3 class="minor-head">Riwayat (<span id="admin-hist-count">0</span>)</h3>
+            <div class="list" id="admin-hist-list"></div>
+          </section>
+
+          <section class="profile-sec">
+            <h3 class="minor-head">Ulasan (<span id="admin-review-count">0</span>)</h3>
+            <div id="admin-user-reviews"></div>
+          </section>
+
+          <section class="profile-sec">
+            <div class="pf-foot">
+              <button type="button" class="btn btn-quiet" id="btn-admin-delete-user">Hapus akun & data</button>
+            </div>
+          </section>
         </div>
       </div>
+    </div>
 
-      <!-- Tab Pane 2: Riwayat Tontonan -->
-      <div class="drawer-body tab-pane active" id="pane-history">
-        <div class="history-actions-bar" id="history-actions-bar" style="display: none;">
-          <div class="history-meta-box">
-            <span class="history-meta-label">TOTAL RIWAYAT</span>
-            <span class="history-meta-count" id="history-total-count">0 Film</span>
-          </div>
-          <button type="button" class="btn-clear-history" id="btn-clear-history">
-            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="3 6 5 6 21 6"></polyline>
-              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-            </svg>
-            <span>Bersihkan Semua</span>
+    <!-- ================= COLLECTION DRAWER ================= -->
+    <div class="drawer" id="drawer" hidden>
+      <div class="drawer-backdrop" data-close-drawer></div>
+      <aside
+        class="drawer-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="drawer-title">
+        <div class="drawer-head">
+          <h2 id="drawer-title">Koleksi</h2>
+          <button class="icon-close" data-close-drawer aria-label="Tutup koleksi">
+            &times;
           </button>
         </div>
-        <div class="history-list" id="history-list"></div>
-        <div class="empty-state" id="history-empty">
-          <div class="empty-icon">🕒</div>
-          <h3>Belum Ada Riwayat Tontonan</h3>
-          <p>Film yang kamu putar akan otomatis tercatat di sini sehingga kamu bisa melanjutkannya kapan saja.</p>
-        </div>
-      </div>
 
-      <!-- Tab Pane 3: Favorit -->
-      <div class="drawer-body tab-pane" id="pane-watchlist" style="display: none;">
-        <div class="watchlist-grid" id="watchlist-grid"></div>
-        <div class="empty-state" id="watchlist-empty">
-          <div class="empty-icon">🍿</div>
-          <h3>Daftar Favorit Masih Kosong</h3>
-          <p>Belum ada film yang kamu simpan. Klik ikon hati pada poster film apa saja untuk menyimpannya di sini.</p>
+        <div class="drawer-tabs" role="tablist" aria-label="Bagian koleksi">
+          <button class="drawer-tab is-active" role="tab" aria-selected="true" data-tab="fav">
+            Favorit <span id="tab-fav-count">0</span>
+          </button>
+          <button class="drawer-tab" role="tab" aria-selected="false" data-tab="hist">
+            Riwayat <span id="tab-hist-count">0</span>
+          </button>
+          <button class="drawer-tab" role="tab" aria-selected="false" data-tab="streak">
+            Streak
+          </button>
+        </div>
+
+        <div class="drawer-body">
+          <div class="pane" id="pane-fav">
+            <div class="list" id="list-fav"></div>
+            <div class="empty" id="empty-fav">
+              <h3>Belum ada film tersimpan</h3>
+              <p>
+                Tekan ikon hati pada poster, atau tombol Simpan di halaman
+                film. Favorit tersimpan di akunmu dan muncul di sini.
+              </p>
+            </div>
+          </div>
+
+          <div class="pane" id="pane-hist" hidden>
+            <div class="list" id="list-hist"></div>
+            <div class="empty" id="empty-hist">
+              <h3>Riwayat masih kosong</h3>
+              <p>Film yang kamu putar akan tercatat di sini, terbaru di atas.</p>
+            </div>
+            <button class="btn btn-quiet btn-block drawer-clear" id="btn-clear-history" hidden>
+              Hapus semua riwayat
+            </button>
+          </div>
+
+          <div class="pane" id="pane-streak" hidden>
+            <div class="streak-hero">
+              <span class="streak-num" id="streak-current">0</span>
+              <div>
+                <strong>hari berturut-turut</strong>
+                <small id="streak-note">Tonton satu film hari ini untuk mulai streak.</small>
+              </div>
+            </div>
+            <div class="streak-stats">
+              <div><small>Rekor</small><strong id="streak-longest">0 hari</strong></div>
+              <div><small>Total ditonton</small><strong id="streak-total">0 film</strong></div>
+            </div>
+            <h3 class="drawer-subhead">7 hari terakhir</h3>
+            <div class="week" id="streak-week"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ================= RANDOM REEL ================= -->
+    <div class="reel" id="random-overlay" hidden>
+      <div class="reel-panel" role="dialog" aria-modal="true" aria-labelledby="reel-title">
+        <p class="reel-kicker">Mengacak dari <span id="reel-pool">0</span> judul</p>
+        <div class="reel-poster">
+          <img id="reel-image" alt="" width="342" height="513" />
+        </div>
+        <h2 class="reel-title" id="reel-title">Mencari film...</h2>
+        <p class="reel-note" id="reel-note">Tunggu sebentar, roda sedang berputar.</p>
+        <button class="btn btn-quiet btn-sm" id="btn-reel-cancel">Batal</button>
+      </div>
+    </div>
+
+    <!-- ================= POLICY DIALOG ================= -->
+    <div class="modal" id="policy-modal" hidden>
+      <div class="modal-backdrop" data-close-policy></div>
+      <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="policy-title">
+        <div class="modal-head">
+          <h2 id="policy-title">Catatan privasi</h2>
+          <button class="icon-close" data-close-policy aria-label="Tutup">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p>
+            Akun F-Play+ memakai Firebase Authentication. Email dan kata sandi
+            diproses oleh Google Firebase, bukan disimpan di website ini.
+          </p>
+          <p>
+            Favorit, riwayat tontonan, dan streak disimpan di Firebase Realtime
+            Database milik proyek ini, dikunci per akun sehingga hanya kamu yang
+            bisa membaca dan mengubahnya. Data itu ikut tersinkron di setiap
+            perangkat yang kamu pakai.
+          </p>
+          <p>
+            Ulasan dan rating yang kamu kirim bersifat publik untuk pengguna
+            F-Play+ yang sudah masuk: nama tampilan, foto profil, bio singkat,
+            bintang, dan isi ulasanmu bisa dibaca penonton lain. Hanya kamu yang
+            bisa mengubah atau menghapusnya. Foto profil disimpan sebagai gambar
+            kecil di akunmu, jadi pakai gambar yang memang ingin kamu tampilkan.
+          </p>
+          <p>
+            Katalog judul diambil dari API publik TMDB. Video diputar lewat
+            iframe penyedia embed pihak ketiga, jadi kebijakan privasi penyedia
+            tersebut juga berlaku saat kamu menonton.
+          </p>
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- CineStreak Gamification Modal -->
-  <div class="streak-modal" id="streak-modal" role="dialog" aria-modal="true" aria-labelledby="streak-title" style="display: none;">
-    <div class="streak-backdrop" id="streak-backdrop-btn"></div>
-    <div class="streak-dialog">
-      <div class="streak-modal-header">
-        <div class="streak-header-tag">
-          <span class="streak-tag-dot"></span>
-          <span>CINESTREAK // AKTIVITAS NONTON</span>
+    <!-- ================= PROFILE & SETTINGS DIALOG ================= -->
+    <div class="modal" id="profile-modal" hidden>
+      <div class="modal-backdrop" data-close-profile></div>
+      <div class="modal-panel modal-panel-wide" role="dialog" aria-modal="true" aria-labelledby="profile-title">
+        <div class="modal-head">
+          <h2 id="profile-title">Profil &amp; pengaturan</h2>
+          <button class="icon-close" data-close-profile aria-label="Tutup">&times;</button>
         </div>
-        <button class="streak-close-btn" id="btn-close-streak" aria-label="Tutup Dialog Streak">&times;</button>
-      </div>
+        <div class="modal-body profile-body">
+          <section class="profile-sec">
+            <h3 class="minor-head">Profil akun</h3>
+            <div class="pf-row">
+              <span class="pf-avatar" id="pf-avatar">
+                <span class="pf-initial">F</span>
+              </span>
+              <div class="pf-avatar-actions">
+                <button type="button" class="btn btn-outline btn-sm" id="btn-pf-upload">Ganti foto</button>
+                <button type="button" class="btn btn-quiet btn-sm" id="btn-pf-google" hidden>Pakai foto Google</button>
+                <button type="button" class="btn btn-quiet btn-sm" id="btn-pf-clear" hidden>Hapus foto</button>
+                <input type="file" id="pf-file" accept="image/*" hidden />
+              </div>
+            </div>
+            <label class="pf-label" for="pf-name">Nama tampilan</label>
+            <input class="pf-input" id="pf-name" type="text" maxlength="32" placeholder="Nama yang tampil di komentar" />
+            <label class="pf-label" for="pf-bio">Bio singkat (opsional)</label>
+            <textarea class="pf-input" id="pf-bio" rows="2" maxlength="90" placeholder="Contoh: suka thriller Korea dan film 90-an"></textarea>
+            <div class="pf-foot">
+              <span class="pf-count" id="pf-bio-count">0 / 90</span>
+              <button type="button" class="btn btn-accent" id="btn-pf-save">Simpan profil</button>
+            </div>
+          </section>
 
-      <div class="streak-modal-body">
-        <!-- Hero Flame Card -->
-        <div class="streak-hero-card">
-          <div class="streak-flame-large">🔥</div>
-          <div class="streak-hero-count" id="modal-streak-count">0</div>
-          <h3 class="streak-hero-title" id="streak-title">Hari Berturut-turut!</h3>
-          <p class="streak-hero-tagline" id="modal-streak-tagline">Tonton minimal 1 film setiap hari untuk mempertahankan apimu.</p>
+          <section class="profile-sec">
+            <h3 class="minor-head">Pengaturan website</h3>
+            <div class="set-field">
+              <span class="set-label">Warna aksen<small>Warna tombol dan sorotan di seluruh situs</small></span>
+              <div class="swatches" id="accent-swatches" role="radiogroup" aria-label="Warna aksen">
+                <button type="button" class="swatch is-active" data-accent="red" style="--sw: #ff4433" role="radio" aria-checked="true" aria-label="Merah"></button>
+                <button type="button" class="swatch" data-accent="sky" style="--sw: #3f8cff" role="radio" aria-checked="false" aria-label="Biru"></button>
+                <button type="button" class="swatch" data-accent="violet" style="--sw: #9d6bff" role="radio" aria-checked="false" aria-label="Ungu"></button>
+                <button type="button" class="swatch" data-accent="mint" style="--sw: #12b886" role="radio" aria-checked="false" aria-label="Hijau"></button>
+                <button type="button" class="swatch" data-accent="amber" style="--sw: #f0a316" role="radio" aria-checked="false" aria-label="Kuning"></button>
+              </div>
+            </div>
+            <div class="set-field">
+              <span class="set-label">Kurangi animasi<small>Matikan transisi dan gerakan dekoratif</small></span>
+              <button type="button" class="switch" id="set-calm" role="switch" aria-checked="false" aria-label="Kurangi animasi"><span></span></button>
+            </div>
+            <div class="set-field">
+              <span class="set-label">Mode hemat data<small>Mematikan latar besar dan memakai poster berukuran kecil</small></span>
+              <button type="button" class="switch" id="set-lite" role="switch" aria-checked="false" aria-label="Mode hemat data"><span></span></button>
+            </div>
+            <p class="pf-hint">Pengaturan dan foto profil tersimpan di akunmu, jadi otomatis dipakai lagi saat kamu masuk dari perangkat lain.</p>
+          </section>
         </div>
-
-        <!-- Weekly 7-Day Matrix -->
-        <div class="streak-week-section">
-          <h4 class="streak-subheading">Aktivitas 7 Hari Terakhir</h4>
-          <div class="streak-week-grid" id="streak-week-grid"></div>
-        </div>
-
-        <!-- Cinephile Rank Badges / Tiers -->
-        <div class="streak-tiers-section">
-          <h4 class="streak-subheading">Peringkat &amp; Pencapaian Sinefil</h4>
-          <div class="streak-tiers-list" id="streak-tiers-list"></div>
-        </div>
-
-        <div class="streak-modal-footer">
-          <button type="button" class="btn btn-primary btn-block" id="btn-streak-continue">Lanjut Nonton Film</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Floating Toast Notification -->
-  <div class="toast-notification" id="toast-notify" role="alert" aria-live="assertive">
-    <span class="toast-message" id="toast-message">Notifikasi</span>
-  </div>
-
-  <!-- Footer -->
-  <footer class="main-footer">
-    <div class="footer-container">
-      <div class="footer-brand">
-        <a href="#home" class="brand-logo footer-logo" title="Beranda F-Play">
-          <img src="assets/logo.svg" alt="F-Play Logo" class="brand-logo-img">
-        </a>
-        <p class="footer-tagline">Platform streaming film terlengkap dan anime gratis dengan multi-server tercepat &amp; tampilan teater bioskop.</p>
-      </div>
-      <div class="footer-info">
-        <p class="footer-disclaimer">
-          F-Play menggunakan API publik The Movie Database (TMDB) untuk katalog metadata, serta iframe embed terdistribusi untuk streaming video. F-Play tidak mengunggah atau menyimpan berkas video di server lokal.
-        </p>
-        <p class="footer-copy">&copy; 2026 F-Play. Hak cipta dilindungi undang-undang.</p>
       </div>
     </div>
-  </footer>
 
-  <script src="script.js?v=2.6.0"></script>
-</body>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <noscript>
+      <p class="noscript">
+        F-Play+ butuh JavaScript untuk memuat katalog dan pemutar video.
+        Aktifkan JavaScript lalu muat ulang halaman.
+      </p>
+    </noscript>
+
+    <script type="module" src="script.js?v=3.6.0"></script>
+  </body>
 </html>
