@@ -5,7 +5,7 @@
 - **Brand**: F-Play
 - **Tagline**: Streaming film bioskop terbaru, anime, dan film legendaris lama terlengkap dengan proteksi anti-iklan pop-up.
 - **Tone**: Sinematik, berani, modern, bersih dari gangguan iklan, dan responsif.
-- **No-AI Slop Guarantee**:
+- **Quality & Accessibility Standards**:
   - Tidak ada karakter em dash (tanda pisah panjang) di seluruh antarmuka.
   - Tidak ada tombol mati. Semua tombol (Play, Trailer, Bookmark, Switch Server, Anti-Iklan Shield, Tab Kategori) memiliki aksi nyata.
   - State lengkap: Loading player, Empty watchlist, Hasil pencarian kosong, dan Fallback server.
