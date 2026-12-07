@@ -1,15 +1,15 @@
 <p align="center">
-  <img src="assets/logo.svg" width="320" alt="F-Play Cinema Logo" />
+  <img src="assets/logo.svg" width="320" alt="F-Play+ Logo" />
 </p>
 
 <p align="center">
-  <b>The Ultimate Real-Time Movie & Anime Streaming Platform</b><br>
-  <i>Multi-Server Failover • Cinema Theater Mode • Auto-Updating TMDB Engine (2024 - 2030+)</i>
+  <b>Streaming Film &amp; Anime, Satu Akun Satu Koleksi</b><br>
+  <i>Multi-Server Failover • Firebase Auth &amp; Cloud Sync • Auto-Updating TMDB Engine</i>
 </p>
 
 <p align="center">
-  <a href="https://fplay.web.app" target="_blank">
-    <img src="https://img.shields.io/badge/LIVE%20WEB%20APP-FPLAY.WEB.APP-e50914?style=for-the-badge&logo=firebase&logoColor=ffffff" alt="Live Web App" />
+  <a href="https://fplayplus.web.app" target="_blank">
+    <img src="https://img.shields.io/badge/LIVE%20WEB%20APP-FPLAYPLUS.WEB.APP-ff4433?style=for-the-badge&logo=firebase&logoColor=ffffff" alt="Live Web App" />
   </a>
   <img src="https://img.shields.io/badge/STATUS-PRODUCTION%20READY-0c0f17?style=for-the-badge&logo=vercel&logoColor=10b981" alt="Production Status" />
   <img src="https://img.shields.io/badge/LICENSE-ALL%20RIGHTS%20RESERVED-0c0f17?style=for-the-badge&color=ff003c" alt="License" />
@@ -19,20 +19,20 @@
 
 ## ⚡ Overview & Architectural Vision
 
-**F-Play** is a cutting-edge, zero-backend, pure frontend cinematic streaming web application engineered by the **F-Play Team**. 
+**F-Play+** (FPlayPlus) is a modern, pure-frontend cinematic streaming web application engineered by the **F-Play+ Team**. 
 
-Built with performance, durability, and clean aesthetic ergonomics at its core, F-Play solves the common pitfalls of typical streaming web apps: broken players, annoying pop-up redirects, ugly modal frames, missing poster art, and outdated hardcoded databases.
+Built with performance, durability, and clean aesthetic ergonomics at its core, F-Play+ solves the common pitfalls of typical streaming web apps: broken players, annoying pop-up redirects, ugly modal frames, missing poster art, and outdated hardcoded databases.
 
 ### 🌟 Key Capabilities
 
-- 🎬 **Dedicated Cinema Theater Mode**: Replaces cramped floating pop-up modals with a majestic 16:9 widescreen stage centered with cinema ambient backlight glow on desktop, and edge-to-edge immersive view on mobile.
-- 🔄 **Auto-Updating Real-Time Catalog (2024 - 2030+)**: Synchronizes directly with The Movie Database (TMDB) global API endpoints on runtime. Fresh cinema box-office releases in 2026, 2027, up through 2030 automatically appear without requiring manual database maintenance.
-- 🚀 **7 Distributed Streaming Servers**: Instant one-click server failover (VidLink, VidSrc CC, Embed.su, VidSrc TO, VidSrc XYZ, MultiEmbed, and YouTube Official HD Trailers).
-- 🛡️ **Zero Sandboxing Error**: Engineered to ensure full compatibility with modern embed video providers without triggering anti-tamper security exceptions.
-- 🎨 **Anti-Slop Craftsmanship**:
-  - Zero em dashes across all copy and documentation.
-  - No dead buttons: Every interactive element has an active, tested event handler.
-  - Complete UI states: Loading skeletons, empty search states, empty watchlist, and fallback vector SVG thumbnails.
+- 🎬 **Dedicated Cinema Theater Mode**: Replaces cramped floating pop-up modals with a 16:9 widescreen stage centered with cinema ambient backlight glow on desktop, and edge-to-edge immersive view on mobile.
+- 🔄 **Auto-Updating Real-Time Catalog**: Synchronizes directly with The Movie Database (TMDB) global API endpoints at runtime, keeping box-office releases, trending titles, classics, and anime up to date automatically.
+- 🚀 **13 Distributed Streaming Servers**: Instant server switching with BingeAPI Auto failover (12 combined sources) plus NontonGo, 2Embed, VidLink, VidSrc, and official YouTube HD trailers.
+- 🔐 **Firebase Auth & Cloud Sync**: One account for favorites, watch history, daily CineStreak tracking, user reviews, and profile customization across devices.
+- 🎨 **Interface Craftsmanship**:
+  - Clean, consistent copy across all views and documentation.
+  - Every interactive element has an active, tested event handler.
+  - Complete UI states: loading skeletons, empty search states, empty watchlist, and fallback vector SVG thumbnails.
   - High accessibility contrast conforming to WCAG AA guidelines.
   - Mobile touch targets strictly >= 44px.
 - 💾 **Client-Side Persistence**: Watchlist saved locally via `localStorage` with zero server tracking or telemetry invasiveness.
@@ -45,7 +45,7 @@ Built with performance, durability, and clean aesthetic ergonomics at its core, 
 | Layer | Technologies & Implementations |
 | :--- | :--- |
 | **Frontend Core** | HTML5 Semantic Architecture, Modern Vanilla JavaScript (ES2022+), CSS3 Variables & Flex/Grid |
-| **Design System** | Custom Cinema Obsidian Palette (`#08090d`, `#e50914`, `#f5c518`), Glassmorphism, Ambient Bloom |
+| **Design System** | Ink &amp; Paper Editorial Palette (`#0b0b0f`, `#ff4433`, `#f5f2ed`), Archivo Typography |
 | **API & Data** | The Movie Database (TMDB) RESTful v3 Endpoints (Now Playing, Trending, Top Rated, Discover, Search) |
 | **Streaming Hosts** | VidLink Pro, VidSrc CC v2, Embed.su, VidSrc TO, VidSrc XYZ, MultiEmbed, YouTube Player Embed |
 | **Assets & Branding** | Custom Vector SVG Brand Mark, Dynamic Embedded SVG Fallback Posters, Responsive Favicon |
@@ -63,7 +63,7 @@ F-Play/
 ├── style.css                # Pure modular CSS with tokens, theater stage, & mobile breakpoints
 ├── script.js                # Application controller, TMDB engine, multi-server logic, & watchlist
 ├── DESIGN.md                # Comprehensive design system and architectural documentation
-├── firebase.json            # Firebase hosting configuration for fplay.web.app
+├── firebase.json            # Firebase hosting configuration for fplayplus.web.app
 ├── LICENSE                  # Proprietary intellectual property license
 └── README.md                # Project documentation
 ```
